@@ -1,11 +1,12 @@
 def get_shelfs_book(book_num):
-    for bookshelf_num in range(book_num):
+    for num in range(book_num):
         shelf_numb = input("На какою полку добавить книгу: ")
         book_name = input("Название книги: ")
         author = input("Автор книги: ")
-        book_format = "Shelf {} {'book_name' : '{}', 'authors' : '{}'}\n".format(shelf_numb, book_name, author)
+        book_format = {'book_name': book_name, 'author': author}
+        shelf_format = "Shelf {} {}\n".format(shelf_numb, book_format)
         with open("Library.txt", "a", encoding="UTF-8") as file:
-            file.write(book_format)
+            file.write(shelf_format)
     return "Книги добавлены"
 
 
